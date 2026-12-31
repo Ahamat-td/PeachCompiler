@@ -305,16 +305,19 @@ void vector_stretch(struct vector *vector, int index)
     vector->rindex = index;
 }
 
-int vector_pop_value(struct vector* vector, void* val)
+int vector_pop_value(struct vector *vector, void *val)
 {
     int old_pp = vector->pindex;
     vector_set_peek_pointer(vector, 0);
-    void* ptr = vector_peek_ptr(vector);
+    void *ptr = vector_peek_ptr(vector);
     int index = 0;
-    while(ptr)
+    int popped_index = -1;
+
+    while (ptr)
     {
         if (ptr == val)
         {
+            popped_index = index;
             vector_pop_at(vector, index);
             break;
         }
@@ -323,7 +326,10 @@ int vector_pop_value(struct vector* vector, void* val)
     }
 
     vector_set_peek_pointer(vector, old_pp);
+    return popped_index;
 }
+
+
 
 int vector_pop_at_data_address(struct vector *vector, void *address)
 {
