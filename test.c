@@ -4,6 +4,8 @@ int
 long
 char
 
+char c = '4'
+
 // hdello
 
 /**
