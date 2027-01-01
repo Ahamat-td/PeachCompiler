@@ -1,14 +1,3 @@
-ghdfjf sjdjffkd 
-kskdjfj678
-int
-long
-char
 
-char c = '4'
+int x = 5837L;
 
-// hdello
-
-/**
- * 
- * hello 
- */
